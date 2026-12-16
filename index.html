@@ -85,6 +85,33 @@
         .filas-header-english strong { font-size: 17px; }
     }
 
+
+    /* Collapsible, in-flow summary sidebar; the left pane reflows when hidden. */
+    .filas-screening-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
+    .filas-disease-pane { min-width:0; }
+    .filas-summary-panel { min-width:0; color:white; background:linear-gradient(135deg,#1e3a8a,#312e81); border-radius:16px; padding:20px; box-shadow:0 1px 3px #0f172a19; grid-row:1; }
+    .filas-summary-panel[hidden], .filas-summary-trigger[hidden] { display:none !important; }
+    .filas-summary-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .filas-summary-heading h3 { margin:0 0 6px; color:white; font-size:17px; font-weight:700; line-height:1.4; }
+    .filas-summary-heading p { margin:0; color:#bfdbfe; font-size:13px; line-height:1.5; }
+    .filas-summary-close { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; font-size:12px; font-weight:700; border:1px solid #779bd0; background:#ffffff16; color:white; border-radius:8px; padding:7px 9px; cursor:pointer; }
+    .filas-summary-close:hover { background:#ffffff30; }
+    .filas-summary-body { max-height:384px; max-height:min(384px,max(150px,calc(100dvh - 240px))); overflow-y:auto; overflow-wrap:anywhere; overscroll-behavior:contain; color:#dbeafe; font-size:14px; line-height:1.6; background:#ffffff1a; border:1px solid #ffffff1a; border-radius:12px; padding:12px; scrollbar-width:thin; }
+    .filas-summary-footer { margin-top:12px; color:#93c5fd; background:#17255466; border-radius:8px; padding:9px; font-size:11px; text-align:center; line-height:1.5; }
+    .filas-summary-trigger { display:inline-flex; align-items:center; gap:8px; border:0; border-radius:10px; background:#174d94; color:white; font-size:14px; font-weight:700; padding:10px 14px; cursor:pointer; }
+    .filas-summary-trigger:hover { background:#123a75; }
+    .filas-summary-trigger:focus-visible, .filas-summary-close:focus-visible { outline:3px solid #79d5ff; outline-offset:2px; }
+    @media(min-width:1024px) {
+        .filas-screening-layout { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); }
+        .filas-summary-panel { grid-column:2; grid-row:1; position:sticky; top:76px; align-self:start; }
+        .filas-disease-pane { grid-column:1; grid-row:1; }
+    }
+    .filas-screening-layout.summary-collapsed { grid-template-columns:minmax(0,1fr); }
+    .filas-screening-layout.summary-collapsed .filas-disease-pane { grid-column:1; grid-row:1; }
+    .filas-screening-layout.summary-collapsed .filas-summary-trigger { position:fixed; bottom:18px; right:18px; z-index:35; box-shadow:0 4px 18px #14376b40; }
+    .filas-screening-layout.summary-collapsed { padding-bottom:54px; }
+    @media(max-width:560px) { .filas-summary-panel { padding:16px; } .filas-summary-trigger { font-size:13px; bottom:12px; right:12px; } }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -153,17 +180,21 @@
                 <i class="fa-solid fa-folder-open"></i>
                 <span>2. คัดกรองโครงการ</span>
             </button>
+            <button onclick="switchTab('tab6')" id="btn-tab6" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 transition text-slate-600 hover:bg-slate-100 shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>3. งานคุณภาพสินค้าปศุสัตว์</span>
+            </button>
             <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 transition text-slate-600 hover:bg-slate-100 shrink-0">
                 <i class="fa-solid fa-table-list"></i>
-                <span>3. ขีดความสามารถ ศวพ. ภาคเหนือตอนบน</span>
+                <span>4. ขีดความสามารถ ศวพ. ภาคเหนือตอนบน</span>
             </button>
             <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 transition text-slate-600 hover:bg-slate-100 shrink-0">
                 <i class="fa-solid fa-book-medical"></i>
-                <span>4. คู่มือการเก็บตัวอย่าง</span>
+                <span>5. คู่มือการเก็บตัวอย่าง</span>
             </button>
             <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 transition text-slate-600 hover:bg-slate-100 shrink-0">
                 <i class="fa-solid fa-clipboard-check"></i>
-                <span>5. เกณฑ์การรับตัวอย่างและสินค้าปศุสัตว์</span>
+                <span>6. เกณฑ์การรับตัวอย่าง</span>
             </button>
         </div>
     </nav>
@@ -235,44 +266,43 @@
                 </div>
             </div>
 
-            <!-- Results Container -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Left 2 Cols: Matched Diseases -->
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex justify-between items-center">
-                        <h3 class="font-bold text-slate-800 text-base flex items-center space-x-2">
+            <!-- Results Container: default two-column layout with collapsible summary. -->
+            <div id="diseaseScreeningLayout" class="filas-screening-layout">
+                <div class="filas-disease-pane space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center space-x-2">
                             <i class="fa-solid fa-list-check text-blue-600"></i>
                             <span>โรคที่มีโอกาสพบตามเงื่อนไข (<span id="matchCount">0</span> โรค)</span>
                         </h3>
-                        <button onclick="resetFilters()" class="text-xs text-blue-600 hover:underline flex items-center space-x-1">
+                        <button onclick="resetFilters()" class="text-sm text-blue-600 hover:underline flex items-center space-x-1">
                             <i class="fa-solid fa-rotate-right"></i>
                             <span>ล้างตัวกรอง</span>
                         </button>
                     </div>
-
-                    <div id="diseaseResultsList" class="space-y-3">
+                    <div id="diseaseResultsList" class="space-y-4">
                         <!-- Dynamically populated -->
                     </div>
+                    <button type="button" id="openSampleSummary" onclick="openSampleSummary()" aria-expanded="true" aria-controls="sampleSummaryDrawer" class="filas-summary-trigger no-print" hidden>
+                        <i class="fa-solid fa-boxes-packing" aria-hidden="true"></i>
+                        <span>แสดงรายการตัวอย่าง</span>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
                 </div>
-
-                <!-- Right Col: Consolidated Sample Summary & Action Card -->
-                <div class="space-y-4">
-                    <div class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white rounded-2xl p-5 shadow-sm sticky top-20">
-                        <div class="flex items-center space-x-2 mb-3">
-                            <i class="fa-solid fa-boxes-packing text-xl text-blue-300"></i>
-                            <h3 class="font-bold text-base">รายการตัวอย่างที่ต้องเตรียมส่ง</h3>
+                <aside id="sampleSummaryDrawer" class="filas-summary-panel" aria-labelledby="sampleSummaryTitle">
+                    <div class="filas-summary-heading">
+                        <div>
+                            <h3 id="sampleSummaryTitle"><i class="fa-solid fa-boxes-packing text-blue-300" aria-hidden="true"></i> รายการตัวอย่างที่ต้องเตรียมส่ง</h3>
+                            <p>ประเภทตัวอย่างและวิธีเก็บรักษา/ขนส่งตัวอย่าง</p>
                         </div>
-                        <p class="text-xs text-blue-200 mb-4">ประเภทตัวอย่างและวิธีเก็บรักษา/ขนส่งตัวอย่าง</p>
-                        
-                        <div id="consolidatedSummary" class="bg-white/10 rounded-xl p-3 text-xs text-blue-100 space-y-2 mb-4 max-h-96 overflow-y-auto border border-white/10">
-                            <p class="italic text-blue-300">กรุณาเลือกชนิดสัตว์และอาการด้านซ้าย เพื่อแสดงรายการตัวอย่างที่ต้องเตรียมส่ง...</p>
-                        </div>
-
-                        <div class="pt-2 border-t border-blue-700/60 text-[11px] text-blue-300 text-center bg-blue-950/40 p-2 rounded-lg">
-                            <i class="fa-solid fa-circle-info mr-1"></i> อ้างอิงประกาศขีดความสามารถ ศวพ. ภาคเหนือตอนบน
-                        </div>
+                        <button type="button" id="collapseSampleSummary" class="filas-summary-close no-print" onclick="closeSampleSummary()" aria-label="ย่อรายการตัวอย่าง" aria-controls="sampleSummaryDrawer" aria-expanded="true"><i class="fa-solid fa-minus" aria-hidden="true"></i> ย่อ</button>
                     </div>
-                </div>
+                    <div id="consolidatedSummary" class="filas-summary-body">
+                        <p class="italic text-blue-300">กรุณาเลือกชนิดสัตว์และอาการ เพื่อแสดงรายการตัวอย่างที่ต้องเตรียมส่ง...</p>
+                    </div>
+                    <div class="filas-summary-footer">
+                        <i class="fa-solid fa-circle-info mr-1" aria-hidden="true"></i> อ้างอิงประกาศขีดความสามารถ ศวพ. ภาคเหนือตอนบน
+                    </div>
+                </aside>
             </div>
         </div>
 
@@ -378,9 +408,9 @@
             </div>
         </div>
 
-        <!-- TAB 4: LIMS Rejection Criteria & Livestock Product Quality -->
+        <!-- TAB 4: LIMS Rejection Criteria -->
         <div id="tab4" class="tab-content space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 gap-6">
                 <!-- Rejection Criteria Card -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center space-x-3 mb-4">
@@ -397,21 +427,6 @@
                     </div>
                 </div>
 
-                <!-- Livestock Product Quality Guide Card -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                    <div class="flex items-center space-x-3 mb-4">
-                        <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
-                            <i class="fa-solid fa-shield-halved text-xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900">คู่มือการเก็บตัวอย่างมาตรฐานคุณภาพสินค้าปศุสัตว์</h2>
-                            <p class="text-xs text-slate-500">น้ำนมดิบ, เนื้อสัตว์, ไข่สด, อาหารสัตว์, น้ำผึ้ง และน้ำทิ้งฟาร์ม/โรงฆ่าสัตว์</p>
-                        </div>
-                    </div>
-                    <div id="productQualityContainer" class="space-y-3">
-                        <!-- Dynamically populated -->
-                    </div>
-                </div>
             </div>
 
             <!-- Bottom Infographic Card: Sample Inspection Checklist Guide -->
@@ -535,6 +550,29 @@
                     </table>
                 </div>
             </div>
+        </div>
+
+        <!-- TAB 6: Livestock Product Quality Testing -->
+        <div id="tab6" class="tab-content space-y-6">
+                <!-- Livestock Product Quality Guide Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">งานคุณภาพสินค้าปศุสัตว์</h2>
+                            <p class="text-xs text-slate-500">รายการตรวจ ชนิดและปริมาณตัวอย่าง การเก็บรักษาและนำส่ง และระยะเวลาดำเนินการ</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs">
+                        <span id="productQualityCount" class="text-slate-700 font-medium"></span>
+                        <span id="productQualitySource" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700" aria-live="polite"></span>
+                    </div>
+                    <div id="productQualityContainer" class="grid grid-cols-1 gap-4">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
         </div>
 
     </main>
@@ -1214,8 +1252,25 @@
             { category: "สารเร่งเนื้อแดง", test: "Clenbuterol, Salbutamol (ปัสสาวะ/เนื้อ)", sample: "ปัสสาวะ ≥40 ml หรือเนื้อไม่ติดมัน ≥500 g", transport: "แช่เย็น/แช่แข็ง ส่งภายใน 24 ชม.", tat: "7 วันทำการ" },
             { category: "อาหารสัตว์", test: "Aflatoxins, ยาปฏิชีวนะ, สารเคมี", sample: "อาหารสัตว์ 500 g จำนวน 2 ถุง", transport: "อุณหภูมิห้อง ส่งภายใน 14 วัน", tat: "10 วันทำการ" }
         ];
+        let productDataSource = "ข้อมูลสำรองในไฟล์";
 
         // Tab Switching Logic
+        function setSampleSummaryExpanded(expanded) {
+            const layout = document.getElementById('diseaseScreeningLayout');
+            const panel = document.getElementById('sampleSummaryDrawer');
+            const opener = document.getElementById('openSampleSummary');
+            const closer = document.getElementById('collapseSampleSummary');
+            if (!layout || !panel || !opener || !closer) return;
+            panel.hidden = !expanded;
+            layout.classList.toggle('summary-collapsed', !expanded);
+            opener.hidden = expanded;
+            opener.setAttribute('aria-expanded', String(expanded));
+            closer.setAttribute('aria-expanded', String(expanded));
+            (expanded ? closer : opener).focus({preventScroll:true});
+        }
+        function openSampleSummary() { setSampleSummaryExpanded(true); }
+        function closeSampleSummary() { setSampleSummaryExpanded(false); }
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1258,7 +1313,7 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500">
                         <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300"></i>
                         <p class="font-medium">ไม่พบโรคที่ตรงกับเงื่อนไขการค้นหา</p>
-                        <p class="text-xs text-slate-400 mt-1">แนะนำให้ตรวจสอบตัวกรอง หรืออ้างอิงคู่มือการเก็บตัวอย่างมาตรฐาน 8 หมวดในแท็บที่ 4</p>
+                        <p class="text-xs text-slate-400 mt-1">แนะนำให้ตรวจสอบตัวกรอง หรืออ้างอิงคู่มือการเก็บตัวอย่างมาตรฐาน 8 หมวดในแท็บที่ 5</p>
                     </div>
                 `;
                 summaryContainer.innerHTML = `<p class="italic text-blue-300">ไม่พบโรคตามเงื่อนไข แนะนำใช้คู่มือมาตรฐาน 8 หมวด</p>`;
@@ -1279,16 +1334,16 @@
                 html += `
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-3">
-                            <div class="flex items-center space-x-2">
-                                <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">${item.species}</span>
-                                <span class="bg-slate-100 text-slate-700 text-[11px] font-medium px-2.5 py-1 rounded-lg"><i class="fa-solid fa-tag mr-1 text-slate-400"></i>${item.system}</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-2.5 py-1 rounded-lg">${item.species}</span>
+                                <span class="bg-slate-100 text-slate-700 text-sm font-medium px-2.5 py-1 rounded-lg"><i class="fa-solid fa-tag mr-1 text-slate-400"></i>${item.system}</span>
                             </div>
-                            <span class="bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-emerald-200">TAT: ${item.tat}</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-sm font-semibold px-2 py-0.5 rounded-md border border-emerald-200">TAT: ${item.tat}</span>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-base mb-1">${item.disease}</h4>
-                        <p class="text-xs text-slate-600 mb-3 bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong class="text-slate-700">อาการและรอยโรคสำคัญ:</strong> ${item.symptoms}</p>
+                        <h4 class="font-bold text-slate-900 text-xl mb-2">${item.disease}</h4>
+                        <p class="text-base leading-relaxed text-slate-700 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-100"><strong class="text-slate-700">อาการและรอยโรคสำคัญ:</strong> ${item.symptoms}</p>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base leading-relaxed bg-blue-50/50 p-4 rounded-xl border border-blue-100">
                             <div>
                                 <span class="font-semibold text-blue-900 block mb-0.5"><i class="fa-solid fa-vial mr-1 text-blue-600"></i>ตัวอย่างที่ต้องเก็บ:</span>
                                 <span class="text-slate-700">${item.sample}</span>
@@ -1383,15 +1438,15 @@
 
                 summaryHtml += `
                     <div class="bg-blue-950/60 p-2.5 rounded-xl border border-blue-700/50 space-y-1">
-                        <div class="font-bold text-emerald-300 text-xs flex items-center">
+                        <div class="font-bold text-emerald-300 text-base flex items-center">
                             <i class="fa-solid fa-circle-check text-[10px] mr-1.5"></i>${catName}
                         </div>
                         ${val.showDetail && val.samples.size > 0 ? `
-                            <div class="text-[11px] text-slate-200 pl-3">
+                            <div class="text-sm leading-relaxed text-slate-200 pl-3">
                                 <strong class="text-blue-300">${detailLabel}</strong><br>• ${Array.from(val.samples).join("<br>• ")}
                             </div>
                         ` : ''}
-                        <div class="text-[11px] text-slate-200 pl-3 bg-blue-900/40 p-1.5 rounded-lg border border-blue-800/40 mt-1">
+                        <div class="text-sm leading-relaxed text-slate-200 pl-3 bg-blue-900/40 p-1.5 rounded-lg border border-blue-800/40 mt-1">
                             <strong class="text-amber-300"><i class="fa-solid fa-snowflake mr-1"></i>วิธีเก็บรักษา/ขนส่ง:</strong> ${mergedTransport}
                         </div>
                     </div>
@@ -1518,17 +1573,19 @@
             let prodHtml = '';
             productQualityData.forEach(item => {
                 prodHtml += `
-                    <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-xs space-y-1">
-                        <div class="flex justify-between items-center font-bold text-slate-900">
+                    <div class="bg-white border border-slate-200 border-l-4 border-l-emerald-600 p-5 rounded-xl text-base leading-relaxed space-y-3 break-words shadow-sm">
+                        <div class="flex flex-wrap justify-between items-start gap-2 font-bold text-lg leading-relaxed text-slate-900">
                             <span><i class="fa-solid fa-box text-emerald-600 mr-1.5"></i>${item.category}: ${item.test}</span>
-                            <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded">TAT: ${item.tat}</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm px-2.5 py-1 rounded-lg shrink-0">TAT: ${item.tat}</span>
                         </div>
-                        <p class="text-slate-600 pl-5"><strong>ตัวอย่าง:</strong> ${item.sample}</p>
-                        <p class="text-slate-600 pl-5"><strong>การขนส่ง:</strong> ${item.transport}</p>
+                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50"><strong>ตัวอย่าง:</strong> ${item.sample}</p>
+                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50"><strong>การขนส่ง:</strong> ${item.transport}</p>
                     </div>
                 `;
             });
             prodContainer.innerHTML = prodHtml;
+            document.getElementById('productQualityCount').textContent = 'ทั้งหมด ' + productQualityData.length + ' รายการ';
+            document.getElementById('productQualitySource').textContent = productDataSource;
         }
 
         // Database of 110 Surveillance & Livestock Projects
@@ -1862,7 +1919,7 @@
                 if (cLims && cLims.length) limsData = cLims;
                 if (cGuidelines && cGuidelines.length) guidelinesData = cGuidelines;
                 if (cRejection && cRejection.length) rejectionData = cRejection;
-                if (cProducts && cProducts.length) productQualityData = cProducts;
+                if (cProducts && cProducts.length) { productQualityData = cProducts; productDataSource = "ข้อมูลสำรองจากการซิงก์ก่อนหน้า"; }
                 if (cProjects && cProjects.length) projectsData = cProjects;
 
                 return Boolean(cDiseases || cLims || cGuidelines || cRejection || cProducts || cProjects);
@@ -1930,7 +1987,7 @@
                     key: "products",
                     gid: SHEET_TABS_GID.products,
                     mapper: mapProductRows,
-                    apply: (d) => { productQualityData = d; localStorage.setItem("vet_v24_products", JSON.stringify(d)); }
+                    apply: (d) => { productQualityData = d; productDataSource = "ข้อมูลจาก Google Sheets ที่โหลดแล้ว"; localStorage.setItem("vet_v24_products", JSON.stringify(d)); }
                 },
                 {
                     key: "projects",
