@@ -1245,13 +1245,95 @@
         ];
 
         let productQualityData = [
-            { category: "น้ำนมดิบ", test: "TPC, Coliform, Lab pasteurization, Reduction test", sample: "น้ำนมดิบ 200 ml ขวดปิดสนิท ถุง 2 ชั้น", transport: "แช่เย็น ส่งภายใน 24 ชม.", tat: "8 วันทำการ" },
-            { category: "น้ำนมดิบ", test: "องค์ประกอบน้ำนม (Fat, Protein, SNF, Somatic cell)", sample: "น้ำนมดิบ 40 ml", transport: "แช่เย็น ส่งภายใน 24 ชม.", tat: "8 วันทำการ" },
-            { category: "เนื้อสัตว์", test: "Aerobic plate count, E. coli, S. aureus, Salmonella", sample: "เนื้อสัตว์ ≥300 g (จุลชีววิทยา) ถุง 2 ชั้น", transport: "แช่เย็น/แช่แข็ง ส่งภายใน 24 ชม.", tat: "10 วันทำการ" },
-            { category: "ไข่สด", test: "Salmonella spp., สารต้านจุลชีพตกค้าง", sample: "ไข่ไก่/ไข่เป็ด ≥12 ฟอง / นกกระทา ≥50 ฟอง", transport: "แช่เย็นเท่านั้น ห้ามแช่แข็ง ส่งภายใน 24 ชม.", tat: "10 วันทำการ" },
-            { category: "สารเร่งเนื้อแดง", test: "Clenbuterol, Salbutamol (ปัสสาวะ/เนื้อ)", sample: "ปัสสาวะ ≥40 ml หรือเนื้อไม่ติดมัน ≥500 g", transport: "แช่เย็น/แช่แข็ง ส่งภายใน 24 ชม.", tat: "7 วันทำการ" },
-            { category: "อาหารสัตว์", test: "Aflatoxins, ยาปฏิชีวนะ, สารเคมี", sample: "อาหารสัตว์ 500 g จำนวน 2 ถุง", transport: "อุณหภูมิห้อง ส่งภายใน 14 วัน", tat: "10 วันทำการ" }
-        ];
+  {
+    "category": "น้ำนมดิบ",
+    "test": "Total plate count*, Coliform count*, Lab pasteurization count, Reduction test (methylene blue, resazurin)",
+    "sample": "น้ำนมดิบ 200 ml ขวดปิดสนิท บรรจุถุงพลาสติก 2 ชั้น",
+    "transport": "แช่เย็น 4°C ส่งภายใน 24 ชม.",
+    "method": "AOAC 986.33:2023, APHA",
+    "tat": "8 วันทำการ"
+  },
+  {
+    "category": "น้ำนมดิบ",
+    "test": "องค์ประกอบน้ำนม (Fat*, Protein, SNF, TS*, Lactose), Somatic cell count",
+    "sample": "น้ำนมดิบ 40 ml",
+    "transport": "แช่เย็น 4°C ส่งภายใน 24 ชม.",
+    "method": "MilkoScan 7RM MID-IR (ISO 9622), TS dry method (ISO 6731/IDF21), FOSSOMATIC 7DC",
+    "tat": "3-5 วันทำการ"
+  },
+  {
+    "category": "น้ำนมดิบ",
+    "test": "Freezing point* (จุดเยือกแข็งน้ำนม ตรวจการปลอมปนน้ำ)",
+    "sample": "น้ำนมดิบ 200 ml",
+    "transport": "แช่เย็น 4°C ส่งภายใน 24 ชม.",
+    "method": "Thermistor cryoscope (ISO 5764/IDF108:2009)",
+    "tat": "3-5 วันทำการ"
+  },
+  {
+    "category": "น้ำนมดิบ",
+    "test": "ยาปฏิชีวนะตกค้าง (AM test/Delvo test), การปลอมปนนมผง (Deoxyketone), Aflatoxin M1",
+    "sample": "น้ำนมดิบ 40–200 ml",
+    "transport": "แช่เย็น 4°C ส่งภายใน 24 ชม.",
+    "method": "Colorimetric, HPLC, LC-MS/MS",
+    "tat": "5-10 วันทำการ"
+  },
+  {
+    "category": "เนื้อสัตว์และผลิตภัณฑ์",
+    "test": "จุลชีววิทยา (TPC, Coliform, E. coli, Salmonella spp.*, S. aureus, Listeria, Campylobacter)",
+    "sample": "เนื้อสัตว์/ผลิตภัณฑ์ ≥ 250–500 g บรรจุถุงปลอดเชื้อปิดสนิท",
+    "transport": "แช่เย็น 4°C (หรือแช่แข็ง -18°C กรณีสินค้าแช่แข็ง) ส่งภายใน 24 ชม.",
+    "method": "ISO 4833-1, ISO 6579-1, ISO 6888-1, BAM",
+    "tat": "7-10 วันทำการ"
+  },
+  {
+    "category": "เนื้อสัตว์และผลิตภัณฑ์",
+    "test": "สารตกค้างและวัตถุเจือปน (สารเร่งเนื้อแดง Beta-agonists, ยาปฏิชีวนะ, บอแรกซ์, ฟอร์มาลิน, ไนเตรต/ไนไตรต์)",
+    "sample": "เนื้อสัตว์/ตับ/ปัสสาวะ ≥ 200–500 g",
+    "transport": "แช่เย็น 4°C หรือแช่แข็ง -20°C",
+    "method": "ELISA, LC-MS/MS, Spectrophotometry",
+    "tat": "7-14 วันทำการ"
+  },
+  {
+    "category": "ไข่สดและผลิตภัณฑ์ไข่",
+    "test": "จุลชีววิทยา (Salmonella spp.*, Total plate count, Coliform) และคุณภาพความสด",
+    "sample": "ไข่สด ≥ 10–12 ฟอง บรรจุแผงกันกระแทกสะอาด",
+    "transport": "อุณหภูมิห้องเย็นหรือแช่เย็น 4°C (ห้ามแช่แข็ง) ส่งภายใน 24-48 ชม.",
+    "method": "ISO 6579-1, BAM",
+    "tat": "7-10 วันทำการ"
+  },
+  {
+    "category": "อาหารสัตว์และวัตถุดิบ",
+    "test": "คุณค่าทางโภชนะ (ความชื้น, โปรตีน, ไขมัน, เยื่อใย, เถ้า, แคลเซียม, ฟอสฟอรัส)",
+    "sample": "อาหารสัตว์ ≥ 500 g บรรจุถุงซิปล็อกปิดสนิทป้องกันความชื้น",
+    "transport": "อุณหภูมิห้อง แห้ง ไม่โดนแดดและความชื้น",
+    "method": "AOAC Official Methods",
+    "tat": "7-14 วันทำการ"
+  },
+  {
+    "category": "อาหารสัตว์และวัตถุดิบ",
+    "test": "สารพิษจากเชื้อรา (Aflatoxin, Zearalenone, Ochratoxin, T-2) และเชื้อ Salmonella spp.*",
+    "sample": "อาหารสัตว์ ≥ 500–1,000 g",
+    "transport": "แห้ง เย็น ปิดสนิท",
+    "method": "ELISA, HPLC, ISO 6579-1",
+    "tat": "7-10 วันทำการ"
+  },
+  {
+    "category": "น้ำผึ้ง",
+    "test": "คุณภาพน้ำผึ้ง (ความชื้น, HMF, น้ำตาลรีดิวซ์, ซูโครส, ความเป็นกรด, Diastase activity, ยาปฏิชีวนะตกค้าง)",
+    "sample": "น้ำผึ้ง ≥ 250–500 g ขวดแก้วหรือพลาสติกฟู้ดเกรดปิดสนิท",
+    "transport": "อุณหภูมิห้อง ไม่โดนแสงแดดโดยตรง",
+    "method": "IHC / AOAC / LC-MS/MS",
+    "tat": "7-14 วันทำการ"
+  },
+  {
+    "category": "น้ำดื่มสัตว์และน้ำทิ้งฟาร์ม/โรงฆ่าสัตว์",
+    "test": "คุณภาพน้ำทางจุลชีววิทยา (Coliform, Fecal coliform, E. coli, Salmonella) และเคมี (pH, BOD, COD, TSS, TDS)",
+    "sample": "น้ำ ≥ 500–1,000 ml (ขวดปลอดเชื้อสำหรับจุลชีววิทยา / ขวดพลาสติกสะอาดสำหรับเคมี)",
+    "transport": "แช่เย็น 4°C ส่งตรวจภายใน 6-24 ชม.",
+    "method": "Standard Methods for Water & Wastewater (APHA)",
+    "tat": "7-10 วันทำการ"
+  }
+];
         let productDataSource = "ข้อมูลสำรองในไฟล์";
 
         // Tab Switching Logic
@@ -1554,7 +1636,7 @@
             const rejContainer = document.getElementById('rejectionContainer');
             let rejHtml = '';
             rejectionData.forEach(item => {
-                const isRej = item.type === "เกณฑ์ปฏิเสธตัวอย่าง";
+                const isRej = item.type === "เกณฑ์ปฏิเสธตัวอย่าง" || item.type === "เกณฑ์การปฏิเสธตัวอย่าง";
                 rejHtml += `
                     <div class="p-3.5 rounded-xl border ${isRej ? 'bg-red-50/50 border-red-200 text-red-900' : 'bg-emerald-50/50 border-emerald-200 text-emerald-900'} text-xs">
                         <div class="flex items-center space-x-2 font-bold mb-1">
@@ -1575,11 +1657,12 @@
                 prodHtml += `
                     <div class="bg-white border border-slate-200 border-l-4 border-l-emerald-600 p-5 rounded-xl text-base leading-relaxed space-y-3 break-words shadow-sm">
                         <div class="flex flex-wrap justify-between items-start gap-2 font-bold text-lg leading-relaxed text-slate-900">
-                            <span><i class="fa-solid fa-box text-emerald-600 mr-1.5"></i>${item.category}: ${item.test}</span>
-                            <span class="bg-blue-100 text-blue-800 text-sm px-2.5 py-1 rounded-lg shrink-0">TAT: ${item.tat}</span>
+                            <span><i class="fa-solid fa-box text-emerald-600 mr-1.5"></i>${escapeHtml(item.category || "")}: ${escapeHtml(item.test || "")}</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm px-2.5 py-1 rounded-lg shrink-0">TAT: ${escapeHtml(item.tat || "")}</span>
                         </div>
-                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50"><strong>ตัวอย่าง:</strong> ${item.sample}</p>
-                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50"><strong>การขนส่ง:</strong> ${item.transport}</p>
+                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50 whitespace-pre-line"><strong>ตัวอย่าง:</strong> ${escapeHtml(item.sample || "")}</p>
+                        <p class="text-slate-700 p-3 rounded-lg bg-slate-50 whitespace-pre-line"><strong>การขนส่ง:</strong> ${escapeHtml(item.transport || "")}</p>
+                        ${item.method ? `<p class="text-slate-700 p-3 rounded-lg bg-slate-50 whitespace-pre-line"><strong>วิธีทดสอบ:</strong> ${escapeHtml(item.method)}</p>` : ''}
                     </div>
                 `;
             });
@@ -1715,9 +1798,9 @@
         const SHEET_TABS_GID = {
             diseases: "0",           // แท็บที่ 1: คัดกรองโรคสัตว์
             lims: "1",               // แท็บที่ 2: ขีดความสามารถ LIMS
-            guidelines: "2",         // แท็บที่ 3: คู่มือการเก็บตัวอย่าง 8 หมวด
-            rejection: "3",          // แท็บที่ 4.1: เกณฑ์รับ-ปฏิเสธตัวอย่าง LIMS
-            products: "4",           // แท็บที่ 4.2: มาตรฐานคุณภาพสินค้าปศุสัตว์
+            guidelines: "3",         // Google Sheets: คู่มือเก็บตัวอย่าง 8 หมวด
+            rejection: "4",          // Google Sheets: เกณฑ์รับ-ปฏิเสธตัวอย่าง LIMS
+            products: "2",           // Google Sheets: ตรวจสอบคุณภาพสินค้าปศุสัตว์
             projects: "5"            // แท็บที่ 5: คัดกรองโครงการ & รายละเอียดเก็บตัวอย่าง
         };
 
@@ -1825,12 +1908,13 @@
 
         function mapProductRows(rows) {
             return rows.map(r => ({
-                category: pickCol(r, ["category", "หมวดสินค้าปศุสัตว์", "หมวด", "ประเภทสินค้า", "กลุ่ม"]),
-                test: pickCol(r, ["test", "รายการตรวจ", "การทดสอบ"]),
-                sample: pickCol(r, ["sample", "ชนิดตัวอย่าง / ปริมาณ", "ชนิดตัวอย่าง", "ตัวอย่าง", "ปริมาณ"]),
-                transport: pickCol(r, ["transport", "การเก็บรักษาและการนำส่ง", "การขนส่ง", "การเก็บรักษา"]),
-                tat: pickCol(r, ["tat", "ระยะเวลาดำเนินการ (TAT)", "ระยะเวลา", "TAT"], "-")
-            })).filter(item => item.category !== "" || item.test !== "");
+                category: pickCol(r, ["category", "หมวด", "หมวดสินค้าปศุสัตว์", "ประเภทสินค้า", "กลุ่ม"]),
+                test: pickCol(r, ["test", "รายการตรวจ", "รายการตรวจวิเคราะห์", "การทดสอบ"]),
+                sample: pickCol(r, ["sample", "ชนิดตัวอย่าง/ปริมาณ", "ชนิดตัวอย่าง / ปริมาณ", "ชนิดตัวอย่าง", "ตัวอย่าง", "ปริมาณ"]),
+                transport: pickCol(r, ["transport", "การเก็บรักษา/นำส่ง", "การเก็บรักษาและการนำส่ง", "การขนส่ง", "การเก็บรักษา"]),
+                method: pickCol(r, ["method", "วิธีทดสอบ", "วิธีตรวจ", "วิธีทดสอบ / เครื่องมือ"]),
+                tat: pickCol(r, ["tat", "ระยะเวลาดำเนินการ", "ระยะเวลาดำเนินการ (TAT)", "ระยะเวลา", "TAT"], "-")
+            })).filter(item => item.category !== "" && item.test !== "");
         }
 
         function classifyProjectSpecies(group, name) {
@@ -1910,9 +1994,9 @@
             try {
                 const cDiseases = JSON.parse(localStorage.getItem("vet_v24_diseases") || "null");
                 const cLims = JSON.parse(localStorage.getItem("vet_v24_lims") || "null");
-                const cGuidelines = JSON.parse(localStorage.getItem("vet_v24_guidelines") || "null");
-                const cRejection = JSON.parse(localStorage.getItem("vet_v24_rejection") || "null");
-                const cProducts = JSON.parse(localStorage.getItem("vet_v24_products") || "null");
+                const cGuidelines = JSON.parse(localStorage.getItem("vet_v24_guidelines_gid3") || "null");
+                const cRejection = JSON.parse(localStorage.getItem("vet_v24_rejection_gid4") || "null");
+                const cProducts = JSON.parse(localStorage.getItem("vet_v24_products_gid2") || "null");
                 const cProjects = JSON.parse(localStorage.getItem("vet_v24_projects") || "null");
 
                 if (cDiseases && cDiseases.length) diseaseData = cDiseases;
@@ -1975,19 +2059,19 @@
                     key: "guidelines",
                     gid: SHEET_TABS_GID.guidelines,
                     mapper: mapGuidelinesRows,
-                    apply: (d) => { guidelinesData = d; localStorage.setItem("vet_v24_guidelines", JSON.stringify(d)); }
+                    apply: (d) => { guidelinesData = d; localStorage.setItem("vet_v24_guidelines_gid3", JSON.stringify(d)); }
                 },
                 {
                     key: "rejection",
                     gid: SHEET_TABS_GID.rejection,
                     mapper: mapRejectionRows,
-                    apply: (d) => { rejectionData = d; localStorage.setItem("vet_v24_rejection", JSON.stringify(d)); }
+                    apply: (d) => { rejectionData = d; localStorage.setItem("vet_v24_rejection_gid4", JSON.stringify(d)); }
                 },
                 {
                     key: "products",
                     gid: SHEET_TABS_GID.products,
                     mapper: mapProductRows,
-                    apply: (d) => { productQualityData = d; productDataSource = "ข้อมูลจาก Google Sheets ที่โหลดแล้ว"; localStorage.setItem("vet_v24_products", JSON.stringify(d)); }
+                    apply: (d) => { productQualityData = d; productDataSource = "ข้อมูลจาก Google Sheets ที่โหลดแล้ว"; localStorage.setItem("vet_v24_products_gid2", JSON.stringify(d)); }
                 },
                 {
                     key: "projects",
